@@ -1,0 +1,16 @@
+#!/usr/bin/python3 -I
+"""Print the byte offset of the squashfs image inside a type 2 AppImage.
+
+The image starts right after the ELF runtime, i.e. after its section header
+table. Reading it this way avoids executing the AppImage.
+"""
+import struct
+import sys
+
+with open(sys.argv[1], "rb") as appimage:
+    header = appimage.read(64)
+if header[:5] != b"\x7fELF\x02":
+    sys.exit("not a 64-bit ELF AppImage")
+section_headers_offset = struct.unpack_from("<Q", header, 0x28)[0]
+entry_size, entry_count = struct.unpack_from("<HH", header, 0x3A)
+print(section_headers_offset + entry_size * entry_count)

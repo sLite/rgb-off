@@ -1,0 +1,2066 @@
+{
+    "controllers": [
+        {
+            "active_mode": 0,
+            "colors": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "configuration": {
+                "configuration": {
+                    "calibration_d_led1": "GRB",
+                    "calibration_d_led2": "GRB",
+                    "calibration_enabled": false,
+                    "calibration_mainboard": "BGR"
+                },
+                "schema": {
+                    "calibration_d_led1": {
+                        "default": "GRB",
+                        "description": "RGB channel order used by this output. INVALID indicates malformed or unavailable controller calibration and cannot be selected by the user.",
+                        "enum": [
+                            "OFF",
+                            "RGB",
+                            "RBG",
+                            "GRB",
+                            "GBR",
+                            "BRG",
+                            "BGR",
+                            "INVALID"
+                        ],
+                        "order": 31,
+                        "title": "D_LED1 Color Order",
+                        "type": "string"
+                    },
+                    "calibration_d_led2": {
+                        "default": "GRB",
+                        "description": "RGB channel order used by this output. INVALID indicates malformed or unavailable controller calibration and cannot be selected by the user.",
+                        "enum": [
+                            "OFF",
+                            "RGB",
+                            "RBG",
+                            "GRB",
+                            "GBR",
+                            "BRG",
+                            "BGR",
+                            "INVALID"
+                        ],
+                        "order": 32,
+                        "title": "D_LED2 Color Order",
+                        "type": "string"
+                    },
+                    "calibration_enabled": {
+                        "default": false,
+                        "description": "Apply the selected RGB channel orders to the controller calibration. Disabling this setting does not restore an earlier calibration.",
+                        "order": 30,
+                        "title": "Override RGB Calibration",
+                        "type": "bool"
+                    },
+                    "calibration_mainboard": {
+                        "default": "BGR",
+                        "description": "RGB channel order used by this output. INVALID indicates malformed or unavailable controller calibration and cannot be selected by the user.",
+                        "enum": [
+                            "OFF",
+                            "RGB",
+                            "RBG",
+                            "GRB",
+                            "GBR",
+                            "BRG",
+                            "BGR",
+                            "INVALID"
+                        ],
+                        "order": 37,
+                        "title": "LED_C(x) Color Order",
+                        "type": "string"
+                    }
+                }
+            },
+            "description": "IT5702-GIGABYTE V2.0.10.0",
+            "display_name": "",
+            "flags": 131073,
+            "leds": [
+                {
+                    "name": "D_LED1, LED 1"
+                },
+                {
+                    "name": "D_LED1, LED 2"
+                },
+                {
+                    "name": "D_LED1, LED 3"
+                },
+                {
+                    "name": "D_LED1, LED 4"
+                },
+                {
+                    "name": "D_LED1, LED 5"
+                },
+                {
+                    "name": "D_LED1, LED 6"
+                },
+                {
+                    "name": "D_LED1, LED 7"
+                },
+                {
+                    "name": "D_LED1, LED 8"
+                },
+                {
+                    "name": "D_LED1, LED 9"
+                },
+                {
+                    "name": "D_LED1, LED 10"
+                },
+                {
+                    "name": "D_LED1, LED 11"
+                },
+                {
+                    "name": "D_LED1, LED 12"
+                },
+                {
+                    "name": "D_LED1, LED 13"
+                },
+                {
+                    "name": "D_LED1, LED 14"
+                },
+                {
+                    "name": "D_LED1, LED 15"
+                },
+                {
+                    "name": "D_LED1, LED 16"
+                },
+                {
+                    "name": "D_LED1, LED 17"
+                },
+                {
+                    "name": "D_LED1, LED 18"
+                },
+                {
+                    "name": "D_LED1, LED 19"
+                },
+                {
+                    "name": "D_LED1, LED 20"
+                },
+                {
+                    "name": "D_LED1, LED 21"
+                },
+                {
+                    "name": "D_LED1, LED 22"
+                },
+                {
+                    "name": "D_LED1, LED 23"
+                },
+                {
+                    "name": "D_LED1, LED 24"
+                },
+                {
+                    "name": "D_LED1, LED 25"
+                },
+                {
+                    "name": "D_LED1, LED 26"
+                },
+                {
+                    "name": "D_LED1, LED 27"
+                },
+                {
+                    "name": "D_LED1, LED 28"
+                },
+                {
+                    "name": "D_LED1, LED 29"
+                },
+                {
+                    "name": "D_LED1, LED 30"
+                },
+                {
+                    "name": "D_LED1, LED 31"
+                },
+                {
+                    "name": "D_LED1, LED 32"
+                },
+                {
+                    "name": "D_LED1, LED 33"
+                },
+                {
+                    "name": "D_LED1, LED 34"
+                },
+                {
+                    "name": "D_LED1, LED 35"
+                },
+                {
+                    "name": "D_LED1, LED 36"
+                },
+                {
+                    "name": "D_LED1, LED 37"
+                },
+                {
+                    "name": "D_LED1, LED 38"
+                },
+                {
+                    "name": "D_LED1, LED 39"
+                },
+                {
+                    "name": "D_LED1, LED 40"
+                },
+                {
+                    "name": "D_LED1, LED 41"
+                },
+                {
+                    "name": "D_LED1, LED 42"
+                },
+                {
+                    "name": "D_LED1, LED 43"
+                },
+                {
+                    "name": "D_LED1, LED 44"
+                },
+                {
+                    "name": "D_LED1, LED 45"
+                },
+                {
+                    "name": "D_LED1, LED 46"
+                },
+                {
+                    "name": "D_LED1, LED 47"
+                },
+                {
+                    "name": "D_LED1, LED 48"
+                },
+                {
+                    "name": "D_LED1, LED 49"
+                },
+                {
+                    "name": "D_LED1, LED 50"
+                },
+                {
+                    "name": "D_LED1, LED 51"
+                },
+                {
+                    "name": "D_LED1, LED 52"
+                },
+                {
+                    "name": "D_LED1, LED 53"
+                },
+                {
+                    "name": "D_LED1, LED 54"
+                },
+                {
+                    "name": "D_LED1, LED 55"
+                },
+                {
+                    "name": "D_LED1, LED 56"
+                },
+                {
+                    "name": "D_LED1, LED 57"
+                },
+                {
+                    "name": "D_LED1, LED 58"
+                },
+                {
+                    "name": "D_LED1, LED 59"
+                },
+                {
+                    "name": "D_LED1, LED 60"
+                },
+                {
+                    "name": "D_LED1, LED 61"
+                },
+                {
+                    "name": "D_LED1, LED 62"
+                },
+                {
+                    "name": "D_LED1, LED 63"
+                },
+                {
+                    "name": "D_LED1, LED 64"
+                },
+                {
+                    "name": "D_LED1, LED 65"
+                },
+                {
+                    "name": "D_LED1, LED 66"
+                },
+                {
+                    "name": "D_LED1, LED 67"
+                },
+                {
+                    "name": "D_LED1, LED 68"
+                },
+                {
+                    "name": "D_LED1, LED 69"
+                },
+                {
+                    "name": "D_LED1, LED 70"
+                },
+                {
+                    "name": "D_LED1, LED 71"
+                },
+                {
+                    "name": "D_LED1, LED 72"
+                },
+                {
+                    "name": "D_LED1, LED 73"
+                },
+                {
+                    "name": "D_LED1, LED 74"
+                },
+                {
+                    "name": "D_LED1, LED 75"
+                },
+                {
+                    "name": "D_LED1, LED 76"
+                },
+                {
+                    "name": "D_LED1, LED 77"
+                },
+                {
+                    "name": "D_LED1, LED 78"
+                },
+                {
+                    "name": "D_LED1, LED 79"
+                },
+                {
+                    "name": "D_LED1, LED 80"
+                },
+                {
+                    "name": "D_LED1, LED 81"
+                },
+                {
+                    "name": "D_LED1, LED 82"
+                },
+                {
+                    "name": "D_LED1, LED 83"
+                },
+                {
+                    "name": "D_LED1, LED 84"
+                },
+                {
+                    "name": "D_LED1, LED 85"
+                },
+                {
+                    "name": "D_LED1, LED 86"
+                },
+                {
+                    "name": "D_LED1, LED 87"
+                },
+                {
+                    "name": "D_LED1, LED 88"
+                },
+                {
+                    "name": "D_LED1, LED 89"
+                },
+                {
+                    "name": "D_LED1, LED 90"
+                },
+                {
+                    "name": "D_LED1, LED 91"
+                },
+                {
+                    "name": "D_LED1, LED 92"
+                },
+                {
+                    "name": "D_LED1, LED 93"
+                },
+                {
+                    "name": "D_LED1, LED 94"
+                },
+                {
+                    "name": "D_LED1, LED 95"
+                },
+                {
+                    "name": "D_LED1, LED 96"
+                },
+                {
+                    "name": "D_LED1, LED 97"
+                },
+                {
+                    "name": "D_LED1, LED 98"
+                },
+                {
+                    "name": "D_LED1, LED 99"
+                },
+                {
+                    "name": "D_LED1, LED 100"
+                },
+                {
+                    "name": "D_LED1, LED 101"
+                },
+                {
+                    "name": "D_LED1, LED 102"
+                },
+                {
+                    "name": "D_LED1, LED 103"
+                },
+                {
+                    "name": "D_LED1, LED 104"
+                },
+                {
+                    "name": "D_LED1, LED 105"
+                },
+                {
+                    "name": "D_LED1, LED 106"
+                },
+                {
+                    "name": "D_LED1, LED 107"
+                },
+                {
+                    "name": "D_LED1, LED 108"
+                },
+                {
+                    "name": "D_LED1, LED 109"
+                },
+                {
+                    "name": "D_LED1, LED 110"
+                },
+                {
+                    "name": "D_LED1, LED 111"
+                },
+                {
+                    "name": "D_LED1, LED 112"
+                },
+                {
+                    "name": "D_LED1, LED 113"
+                },
+                {
+                    "name": "D_LED1, LED 114"
+                },
+                {
+                    "name": "D_LED1, LED 115"
+                },
+                {
+                    "name": "D_LED1, LED 116"
+                },
+                {
+                    "name": "D_LED1, LED 117"
+                },
+                {
+                    "name": "D_LED1, LED 118"
+                },
+                {
+                    "name": "D_LED1, LED 119"
+                },
+                {
+                    "name": "D_LED1, LED 120"
+                },
+                {
+                    "name": "D_LED2, LED 1"
+                },
+                {
+                    "name": "D_LED2, LED 2"
+                },
+                {
+                    "name": "D_LED2, LED 3"
+                },
+                {
+                    "name": "D_LED2, LED 4"
+                },
+                {
+                    "name": "D_LED2, LED 5"
+                },
+                {
+                    "name": "D_LED2, LED 6"
+                },
+                {
+                    "name": "D_LED2, LED 7"
+                },
+                {
+                    "name": "D_LED2, LED 8"
+                },
+                {
+                    "name": "D_LED2, LED 9"
+                },
+                {
+                    "name": "D_LED2, LED 10"
+                },
+                {
+                    "name": "D_LED2, LED 11"
+                },
+                {
+                    "name": "D_LED2, LED 12"
+                },
+                {
+                    "name": "D_LED2, LED 13"
+                },
+                {
+                    "name": "D_LED2, LED 14"
+                },
+                {
+                    "name": "D_LED2, LED 15"
+                },
+                {
+                    "name": "D_LED2, LED 16"
+                },
+                {
+                    "name": "D_LED2, LED 17"
+                },
+                {
+                    "name": "D_LED2, LED 18"
+                },
+                {
+                    "name": "D_LED2, LED 19"
+                },
+                {
+                    "name": "D_LED2, LED 20"
+                },
+                {
+                    "name": "D_LED2, LED 21"
+                },
+                {
+                    "name": "D_LED2, LED 22"
+                },
+                {
+                    "name": "D_LED2, LED 23"
+                },
+                {
+                    "name": "D_LED2, LED 24"
+                },
+                {
+                    "name": "D_LED2, LED 25"
+                },
+                {
+                    "name": "D_LED2, LED 26"
+                },
+                {
+                    "name": "D_LED2, LED 27"
+                },
+                {
+                    "name": "D_LED2, LED 28"
+                },
+                {
+                    "name": "D_LED2, LED 29"
+                },
+                {
+                    "name": "D_LED2, LED 30"
+                },
+                {
+                    "name": "D_LED2, LED 31"
+                },
+                {
+                    "name": "D_LED2, LED 32"
+                },
+                {
+                    "name": "D_LED2, LED 33"
+                },
+                {
+                    "name": "D_LED2, LED 34"
+                },
+                {
+                    "name": "D_LED2, LED 35"
+                },
+                {
+                    "name": "D_LED2, LED 36"
+                },
+                {
+                    "name": "D_LED2, LED 37"
+                },
+                {
+                    "name": "D_LED2, LED 38"
+                },
+                {
+                    "name": "D_LED2, LED 39"
+                },
+                {
+                    "name": "D_LED2, LED 40"
+                },
+                {
+                    "name": "D_LED2, LED 41"
+                },
+                {
+                    "name": "D_LED2, LED 42"
+                },
+                {
+                    "name": "D_LED2, LED 43"
+                },
+                {
+                    "name": "D_LED2, LED 44"
+                },
+                {
+                    "name": "D_LED2, LED 45"
+                },
+                {
+                    "name": "D_LED2, LED 46"
+                },
+                {
+                    "name": "D_LED2, LED 47"
+                },
+                {
+                    "name": "D_LED2, LED 48"
+                },
+                {
+                    "name": "D_LED2, LED 49"
+                },
+                {
+                    "name": "D_LED2, LED 50"
+                },
+                {
+                    "name": "D_LED2, LED 51"
+                },
+                {
+                    "name": "D_LED2, LED 52"
+                },
+                {
+                    "name": "D_LED2, LED 53"
+                },
+                {
+                    "name": "D_LED2, LED 54"
+                },
+                {
+                    "name": "D_LED2, LED 55"
+                },
+                {
+                    "name": "D_LED2, LED 56"
+                },
+                {
+                    "name": "D_LED2, LED 57"
+                },
+                {
+                    "name": "D_LED2, LED 58"
+                },
+                {
+                    "name": "D_LED2, LED 59"
+                },
+                {
+                    "name": "D_LED2, LED 60"
+                },
+                {
+                    "name": "D_LED2, LED 61"
+                },
+                {
+                    "name": "D_LED2, LED 62"
+                },
+                {
+                    "name": "D_LED2, LED 63"
+                },
+                {
+                    "name": "D_LED2, LED 64"
+                },
+                {
+                    "name": "D_LED2, LED 65"
+                },
+                {
+                    "name": "D_LED2, LED 66"
+                },
+                {
+                    "name": "D_LED2, LED 67"
+                },
+                {
+                    "name": "D_LED2, LED 68"
+                },
+                {
+                    "name": "D_LED2, LED 69"
+                },
+                {
+                    "name": "D_LED2, LED 70"
+                },
+                {
+                    "name": "D_LED2, LED 71"
+                },
+                {
+                    "name": "D_LED2, LED 72"
+                },
+                {
+                    "name": "D_LED2, LED 73"
+                },
+                {
+                    "name": "D_LED2, LED 74"
+                },
+                {
+                    "name": "D_LED2, LED 75"
+                },
+                {
+                    "name": "D_LED2, LED 76"
+                },
+                {
+                    "name": "D_LED2, LED 77"
+                },
+                {
+                    "name": "D_LED2, LED 78"
+                },
+                {
+                    "name": "D_LED2, LED 79"
+                },
+                {
+                    "name": "D_LED2, LED 80"
+                },
+                {
+                    "name": "D_LED2, LED 81"
+                },
+                {
+                    "name": "D_LED2, LED 82"
+                },
+                {
+                    "name": "D_LED2, LED 83"
+                },
+                {
+                    "name": "D_LED2, LED 84"
+                },
+                {
+                    "name": "D_LED2, LED 85"
+                },
+                {
+                    "name": "D_LED2, LED 86"
+                },
+                {
+                    "name": "D_LED2, LED 87"
+                },
+                {
+                    "name": "D_LED2, LED 88"
+                },
+                {
+                    "name": "D_LED2, LED 89"
+                },
+                {
+                    "name": "D_LED2, LED 90"
+                },
+                {
+                    "name": "D_LED2, LED 91"
+                },
+                {
+                    "name": "D_LED2, LED 92"
+                },
+                {
+                    "name": "D_LED2, LED 93"
+                },
+                {
+                    "name": "D_LED2, LED 94"
+                },
+                {
+                    "name": "D_LED2, LED 95"
+                },
+                {
+                    "name": "D_LED2, LED 96"
+                },
+                {
+                    "name": "D_LED2, LED 97"
+                },
+                {
+                    "name": "D_LED2, LED 98"
+                },
+                {
+                    "name": "D_LED2, LED 99"
+                },
+                {
+                    "name": "D_LED2, LED 100"
+                },
+                {
+                    "name": "D_LED2, LED 101"
+                },
+                {
+                    "name": "D_LED2, LED 102"
+                },
+                {
+                    "name": "D_LED2, LED 103"
+                },
+                {
+                    "name": "D_LED2, LED 104"
+                },
+                {
+                    "name": "D_LED2, LED 105"
+                },
+                {
+                    "name": "D_LED2, LED 106"
+                },
+                {
+                    "name": "D_LED2, LED 107"
+                },
+                {
+                    "name": "D_LED2, LED 108"
+                },
+                {
+                    "name": "D_LED2, LED 109"
+                },
+                {
+                    "name": "D_LED2, LED 110"
+                },
+                {
+                    "name": "D_LED2, LED 111"
+                },
+                {
+                    "name": "D_LED2, LED 112"
+                },
+                {
+                    "name": "D_LED2, LED 113"
+                },
+                {
+                    "name": "D_LED2, LED 114"
+                },
+                {
+                    "name": "D_LED2, LED 115"
+                },
+                {
+                    "name": "D_LED2, LED 116"
+                },
+                {
+                    "name": "D_LED2, LED 117"
+                },
+                {
+                    "name": "D_LED2, LED 118"
+                },
+                {
+                    "name": "D_LED2, LED 119"
+                },
+                {
+                    "name": "D_LED2, LED 120"
+                },
+                {
+                    "name": "I/O Cover"
+                },
+                {
+                    "name": "LED_C1"
+                },
+                {
+                    "name": "LED_CPU"
+                },
+                {
+                    "name": "PCI-E Accent"
+                },
+                {
+                    "name": "LED_C2"
+                }
+            ],
+            "location": "HID: /dev/hidraw1",
+            "modes": [
+                {
+                    "brightness": 255,
+                    "brightness_max": 255,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 48,
+                    "name": "Direct",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 255,
+                    "brightness_max": 255,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 80,
+                    "name": "Static",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 209,
+                    "name": "Breathing",
+                    "speed": 4,
+                    "speed_max": 0,
+                    "speed_min": 9
+                },
+                {
+                    "brightness": 255,
+                    "brightness_max": 255,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 209,
+                    "name": "Flashing",
+                    "speed": 4,
+                    "speed_max": 0,
+                    "speed_min": 9
+                },
+                {
+                    "brightness": 255,
+                    "brightness_max": 255,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 17,
+                    "name": "Color Cycle",
+                    "speed": 4,
+                    "speed_max": 0,
+                    "speed_min": 9
+                },
+                {
+                    "brightness": 255,
+                    "brightness_max": 255,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 209,
+                    "name": "Double Flash",
+                    "speed": 4,
+                    "speed_max": 0,
+                    "speed_min": 9
+                },
+                {
+                    "brightness": 255,
+                    "brightness_max": 255,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 16,
+                    "name": "Random",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                }
+            ],
+            "name": "B550 AORUS ELITE V2",
+            "serial": "0x57020100",
+            "type": 0,
+            "vendor": "Gigabyte",
+            "version": "2.0.10.0",
+            "zones": [
+                {
+                    "active_mode": -1,
+                    "display_name": "",
+                    "flags": 4158,
+                    "leds_count": 120,
+                    "leds_max": 1024,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "modes": [
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 1,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 48,
+                            "name": "Direct",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 80,
+                            "name": "Static",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Breathing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Flashing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 17,
+                            "name": "Color Cycle",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Double Flash",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 16,
+                            "name": "Random",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        }
+                    ],
+                    "name": "D_LED1",
+                    "type": 1
+                },
+                {
+                    "active_mode": -1,
+                    "display_name": "",
+                    "flags": 4158,
+                    "leds_count": 120,
+                    "leds_max": 1024,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "modes": [
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 1,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 48,
+                            "name": "Direct",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 80,
+                            "name": "Static",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Breathing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Flashing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 17,
+                            "name": "Color Cycle",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Double Flash",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 16,
+                            "name": "Random",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        }
+                    ],
+                    "name": "D_LED2",
+                    "type": 1
+                },
+                {
+                    "active_mode": -1,
+                    "display_name": "",
+                    "flags": 0,
+                    "leds_count": 1,
+                    "leds_max": 1,
+                    "leds_min": 1,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "modes": [
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 1,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 48,
+                            "name": "Direct",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 80,
+                            "name": "Static",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Breathing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Flashing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 17,
+                            "name": "Color Cycle",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Double Flash",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 16,
+                            "name": "Random",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        }
+                    ],
+                    "name": "I/O Cover",
+                    "type": 0
+                },
+                {
+                    "active_mode": -1,
+                    "display_name": "",
+                    "flags": 0,
+                    "leds_count": 1,
+                    "leds_max": 1,
+                    "leds_min": 1,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "modes": [
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 1,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 48,
+                            "name": "Direct",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 80,
+                            "name": "Static",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Breathing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Flashing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 17,
+                            "name": "Color Cycle",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Double Flash",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 16,
+                            "name": "Random",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        }
+                    ],
+                    "name": "LED_C1",
+                    "type": 0
+                },
+                {
+                    "active_mode": -1,
+                    "display_name": "",
+                    "flags": 0,
+                    "leds_count": 1,
+                    "leds_max": 1,
+                    "leds_min": 1,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "modes": [
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 1,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 48,
+                            "name": "Direct",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 80,
+                            "name": "Static",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Breathing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Flashing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 17,
+                            "name": "Color Cycle",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Double Flash",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 16,
+                            "name": "Random",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        }
+                    ],
+                    "name": "LED_CPU",
+                    "type": 0
+                },
+                {
+                    "active_mode": -1,
+                    "display_name": "",
+                    "flags": 0,
+                    "leds_count": 1,
+                    "leds_max": 1,
+                    "leds_min": 1,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "modes": [
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 1,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 48,
+                            "name": "Direct",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 80,
+                            "name": "Static",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Breathing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Flashing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 17,
+                            "name": "Color Cycle",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Double Flash",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 16,
+                            "name": "Random",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        }
+                    ],
+                    "name": "PCI-E Accent",
+                    "type": 0
+                },
+                {
+                    "active_mode": -1,
+                    "display_name": "",
+                    "flags": 0,
+                    "leds_count": 1,
+                    "leds_max": 1,
+                    "leds_min": 1,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "modes": [
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 1,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 48,
+                            "name": "Direct",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 80,
+                            "name": "Static",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Breathing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Flashing",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 17,
+                            "name": "Color Cycle",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 209,
+                            "name": "Double Flash",
+                            "speed": 4,
+                            "speed_max": 0,
+                            "speed_min": 9
+                        },
+                        {
+                            "brightness": 255,
+                            "brightness_max": 255,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 16,
+                            "name": "Random",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        }
+                    ],
+                    "name": "LED_C2",
+                    "type": 0
+                }
+            ]
+        }
+    ],
+    "profile_name": "Controller Configuration",
+    "profile_version": 6
+}

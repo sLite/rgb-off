@@ -1,0 +1,14 @@
+[Unit]
+Description=Turn off all RGB lighting (OpenRGB)
+After=systemd-modules-load.service nvidia-persistenced.service
+Wants=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/rgb-off
+RuntimeDirectory=rgb-off
+RuntimeDirectoryMode=0700
+TimeoutStartSec=480
+
+[Install]
+WantedBy=multi-user.target

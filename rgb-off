@@ -1,0 +1,108 @@
+#!/usr/bin/python3 -I
+"""Set the GPU, keyboard, and motherboard RGB lighting to static black."""
+import logging
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+OPENRGB = "/usr/libexec/rgb-off/openrgb/AppRun"
+# OpenRGB rewrites its settings and writes logs into the config directory, so
+# it gets a fresh copy of the packaged settings in the runtime directory.
+CONFIGURATION_SOURCE = Path("/etc/rgb-off/openrgb")
+CONFIGURATION = Path("/run/rgb-off/openrgb")
+EXPECTED_DEVICES = (
+    "ASUS TUF GeForce RTX 4090 Gaming OC",
+    "G512 RGB MECHANICAL GAMING KEYBOARD",
+    "B550 AORUS ELITE V2",
+)
+MAX_ATTEMPTS = 8
+RETRY_DELAY_SECONDS = 5
+# Four commands per attempt plus delays allow 419 seconds within the unit's 480.
+COMMAND_TIMEOUT_SECONDS = 12
+LOGGER = logging.getLogger("rgb-off")
+
+
+def run_openrgb(arguments: list[str]) -> str:
+    result = subprocess.run(
+        [OPENRGB, "--noautoconnect", "--config", str(CONFIGURATION),
+         "--loglevel", "debug", "--verbose", *arguments],
+        capture_output=True,
+        text=True,
+        timeout=COMMAND_TIMEOUT_SECONDS,
+        check=True,
+    )
+    diagnostics = (result.stdout + "\n" + result.stderr).strip()
+    # Some OpenRGB CLI validation failures print an error but still exit zero.
+    errors = re.findall(
+        r"^.*(?:\[\s*(?:Error|Fatal)\s*\]|^Error:|^Wrong number of colors specified).*$",
+        diagnostics, flags=re.MULTILINE | re.IGNORECASE,
+    )
+    if errors:
+        raise RuntimeError("OpenRGB reported: " + "; ".join(errors))
+    LOGGER.debug("OpenRGB output: %s", diagnostics)
+    return result.stdout
+
+
+def prepare_configuration() -> None:
+    CONFIGURATION.mkdir(mode=0o700, parents=True, exist_ok=True)
+    shutil.copytree(CONFIGURATION_SOURCE, CONFIGURATION, dirs_exist_ok=True)
+    # copytree copies the source directory's mode.
+    CONFIGURATION.chmod(0o700)
+    LOGGER.debug("OpenRGB settings copied from %s to %s", CONFIGURATION_SOURCE, CONFIGURATION)
+
+
+def detect_devices() -> set[str]:
+    output = run_openrgb(["--list-devices"])
+    return set(re.findall(r"^\d+: (.+)$", output, flags=re.MULTILINE))
+
+
+def apply_black(devices: tuple[str, ...] = EXPECTED_DEVICES) -> None:
+    # This per-device invocation with explicit config was physically verified.
+    # Names are resolved on every invocation; scan indices may change.
+    for device in devices:
+        LOGGER.info("applying static black: %s", device)
+        run_openrgb(["--device", device, "--mode", "static", "--color", "000000"])
+
+
+def turn_off_lighting() -> bool:
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        LOGGER.info("attempt %d/%d: checking RGB devices", attempt, MAX_ATTEMPTS)
+        try:
+            detected = detect_devices()
+            missing = [name for name in EXPECTED_DEVICES if name not in detected]
+            if missing:
+                LOGGER.warning("devices not ready: %s", "; ".join(missing))
+            else:
+                apply_black()
+                LOGGER.info("static-black commands completed for all expected devices")
+                return True
+        except FileNotFoundError:
+            LOGGER.error("OpenRGB executable not found: %s", OPENRGB)
+            return False
+        except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+            LOGGER.warning("OpenRGB attempt failed: %s", error)
+            if isinstance(error, subprocess.CalledProcessError):
+                LOGGER.warning("OpenRGB output: %s", error.stderr or error.stdout or "(empty)")
+
+        if attempt < MAX_ATTEMPTS:
+            time.sleep(RETRY_DELAY_SECONDS)
+
+    LOGGER.error("could not turn off all expected devices after %d attempts", MAX_ATTEMPTS)
+    return False
+
+
+def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="rgb-off: %(levelname)s: %(message)s")
+    try:
+        prepare_configuration()
+    except OSError as error:
+        LOGGER.error("cannot prepare OpenRGB settings: %s", error)
+        return 1
+    return 0 if turn_off_lighting() else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
