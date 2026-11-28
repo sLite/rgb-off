@@ -36,7 +36,14 @@ Build trees and the downloaded AppImage stay in `build/`.
 ```sh
 make check   # unit tests
 make rpm     # build/rpmbuild/RPMS/x86_64/rgb-off-<version>.x86_64.rpm
+make publish # build, then upload to the Gitea RPM registry of the infra organization
 ```
+
+`make publish` needs `GITEA_PACKAGES_TOKEN`, a Gitea token with
+*package: write*, from the environment (for example a CI secret) or from a
+git-ignored `.env` file (`install -m 600 .env.example .env`, then fill it in).
+`.env` is never packaged. The registry rejects an existing version, so raise
+`Version` or `Release` in the spec first.
 
 `make rpm` downloads the AppImage once and checks it against the SHA-256
 pinned in the spec; `%prep` checks it again and extracts it with `unsquashfs`
@@ -57,6 +64,10 @@ for f in usr/bin/OpenRGB usr/lib/*.so* usr/plugins/*/*.so; do readelf -d $f; don
 Upgrades do not re-run the service; removal disables it.
 
 ## Install
+
+Hosts with the zypper repository `infra` (Gitea's RPM registry, see `make
+publish` above) install and update with `zypper install --from infra rgb-off`
+instead of a local RPM file.
 
 ```sh
 zypper install --allow-unsigned-rpm ./rgb-off-<version>.x86_64.rpm
