@@ -13,10 +13,13 @@ with the libraries the AppImage bundles.
 `nvidia-persistenced`) copies the packaged OpenRGB settings from
 `/etc/rgb-off/openrgb/` to `/run/rgb-off/openrgb/`, because OpenRGB rewrites
 its settings and writes logs into its config directory. It then selects the
-three devices by name, requiring all three, and applies black to each in a
-separate OpenRGB invocation with that config directory. It retries up to eight
-times with five-second delays; commands time out after twelve seconds. Four
-commands per attempt plus delays take at most 419 seconds, within the
+three devices by name and applies black to each in a separate OpenRGB
+invocation with that config directory. It waits for all three for up to five
+attempts with five-second delays; commands time out after twelve seconds. If
+devices are still missing on the fifth attempt (for example the keyboard is
+unplugged), it applies black to the detected ones, logs the missing ones as a
+warning, and succeeds; it fails only if none were detected or a command fails.
+Four commands per attempt plus delays take at most 260 seconds, within the
 service's 480-second limit. OpenRGB CLI errors in output are failures even if
 it exits zero, because some validation errors exit zero. This per-device method
 was physically verified; an earlier combined invocation exited successfully

@@ -12,7 +12,7 @@
 %global debug_package %{nil}
 
 Name:           rgb-off
-Version:        1.0.0
+Version:        1.1.0
 Release:        1
 Summary:        Turn off RGB lighting at boot with a bundled OpenRGB
 License:        LicenseRef-Private AND GPL-2.0-or-later
@@ -106,6 +106,10 @@ rm -r %{buildroot}%{openrgb_dir}/usr/lib/systemd \
 %{openrgb_dir}
 
 %changelog
+* Fri Dec 04 2026 Daniel Selinger <d.selinger@sourcy.io> - 1.1.0-1
+- Wait at most five attempts for all devices, then apply static black to the
+  devices that were detected instead of failing without changing any lighting
+
 * Wed Nov 04 2026 Daniel Selinger <d.selinger@sourcy.io> - 1.0.0-1
 - Initial package, moved from the local-server repository
 - Bundles OpenRGB 1.1 (8e16de2) from the official AppImage instead of a

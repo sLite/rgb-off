@@ -18,9 +18,9 @@ EXPECTED_DEVICES = (
     "G512 RGB MECHANICAL GAMING KEYBOARD",
     "B550 AORUS ELITE V2",
 )
-MAX_ATTEMPTS = 8
+MAX_ATTEMPTS = 5
 RETRY_DELAY_SECONDS = 5
-# Four commands per attempt plus delays allow 419 seconds within the unit's 480.
+# Four commands per attempt plus delays allow 260 seconds within the unit's 480.
 COMMAND_TIMEOUT_SECONDS = 12
 LOGGER = logging.getLogger("rgb-off")
 
@@ -67,18 +67,32 @@ def apply_black(devices: tuple[str, ...] = EXPECTED_DEVICES) -> None:
         run_openrgb(["--device", device, "--mode", "static", "--color", "000000"])
 
 
+def apply_black_to_detected(detected: tuple[str, ...]) -> bool:
+    if not detected:
+        LOGGER.error("no expected devices detected after %d attempts", MAX_ATTEMPTS)
+        return False
+    LOGGER.warning("stopped waiting after %d attempts; applying static black to detected devices only",
+                   MAX_ATTEMPTS)
+    apply_black(detected)
+    LOGGER.info("static-black commands completed for detected devices: %s", "; ".join(detected))
+    return True
+
+
 def turn_off_lighting() -> bool:
     for attempt in range(1, MAX_ATTEMPTS + 1):
+        final_attempt = attempt == MAX_ATTEMPTS
         LOGGER.info("attempt %d/%d: checking RGB devices", attempt, MAX_ATTEMPTS)
         try:
             detected = detect_devices()
+            present = tuple(name for name in EXPECTED_DEVICES if name in detected)
             missing = [name for name in EXPECTED_DEVICES if name not in detected]
-            if missing:
-                LOGGER.warning("devices not ready: %s", "; ".join(missing))
-            else:
-                apply_black()
+            if not missing:
+                apply_black(present)
                 LOGGER.info("static-black commands completed for all expected devices")
                 return True
+            LOGGER.warning("devices not ready: %s", "; ".join(missing))
+            if final_attempt:
+                return apply_black_to_detected(present)
         except FileNotFoundError:
             LOGGER.error("OpenRGB executable not found: %s", OPENRGB)
             return False
@@ -87,7 +101,7 @@ def turn_off_lighting() -> bool:
             if isinstance(error, subprocess.CalledProcessError):
                 LOGGER.warning("OpenRGB output: %s", error.stderr or error.stdout or "(empty)")
 
-        if attempt < MAX_ATTEMPTS:
+        if not final_attempt:
             time.sleep(RETRY_DELAY_SECONDS)
 
     LOGGER.error("could not turn off all expected devices after %d attempts", MAX_ATTEMPTS)

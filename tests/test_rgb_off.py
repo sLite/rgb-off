@@ -58,16 +58,43 @@ class RGBOffTests(unittest.TestCase):
         self.sleep.assert_called_once_with(rgb_off.RETRY_DELAY_SECONDS)
         self.assertTrue(any(f"devices not ready: {gpu}" in line for line in self.logs.output))
 
-    def test_persistently_missing_devices_fail_without_application(self):
-        self.command.return_value = inventory(*rgb_off.EXPECTED_DEVICES[1:])
+    def test_persistently_missing_device_is_skipped_after_final_attempt(self):
+        gpu, keyboard, motherboard = rgb_off.EXPECTED_DEVICES
+        self.command.side_effect = [
+            *[inventory(gpu, motherboard)] * rgb_off.MAX_ATTEMPTS,
+            *[APPLIED] * 2,
+        ]
+
+        self.assertTrue(rgb_off.turn_off_lighting())
+
+        self.assertEqual(self.command.call_count, rgb_off.MAX_ATTEMPTS + 2)
+        self.assertEqual(self.sleep.call_count, rgb_off.MAX_ATTEMPTS - 1)
+        detections = self.command.call_args_list[:rgb_off.MAX_ATTEMPTS]
+        self.assertTrue(all(call.args[0][-1] == "--list-devices" for call in detections))
+        applied = [call.args[0][-5] for call in self.command.call_args_list[rgb_off.MAX_ATTEMPTS:]]
+        self.assertEqual(applied, [gpu, motherboard])
+        self.assertTrue(any(f"devices not ready: {keyboard}" in line for line in self.logs.output))
+        self.assertTrue(any("detected devices only" in line for line in self.logs.output))
+
+    def test_partial_application_failure_on_final_attempt_fails(self):
+        gpu, _, motherboard = rgb_off.EXPECTED_DEVICES
+        self.command.side_effect = [
+            *[inventory(gpu, motherboard)] * rgb_off.MAX_ATTEMPTS,
+            subprocess.CalledProcessError(1, [rgb_off.OPENRGB], stderr="controller write failed"),
+        ]
+
+        self.assertFalse(rgb_off.turn_off_lighting())
+
+        self.assertEqual(self.sleep.call_count, rgb_off.MAX_ATTEMPTS - 1)
+        self.assertTrue(any("ERROR" in line for line in self.logs.output))
+
+    def test_no_detected_devices_fail_without_application(self):
+        self.command.return_value = inventory()
 
         self.assertFalse(rgb_off.turn_off_lighting())
 
         self.assertEqual(self.command.call_count, rgb_off.MAX_ATTEMPTS)
-        self.assertEqual(self.sleep.call_count, rgb_off.MAX_ATTEMPTS - 1)
-        self.assertTrue(all(call.args[0][-1] == "--list-devices"
-                            for call in self.command.call_args_list))
-        self.assertTrue(any("ERROR" in line for line in self.logs.output))
+        self.assertTrue(any("no expected devices detected" in line for line in self.logs.output))
 
     def test_device_names_in_diagnostics_do_not_count_as_detected(self):
         output = "Warning: devices pending: " + ", ".join(rgb_off.EXPECTED_DEVICES)
